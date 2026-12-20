@@ -2,7 +2,7 @@
   "id": "arcaneo-dnd5e-character-sheet-exporter",
   "title": "ARCANEO – DnD5e Character Sheet Exporter",
   "description": "Exports a DnD5e character sheet from Foundry VTT to a standalone format for easy reference outside the VTT.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "authors": [
     {
       "name": "ARCANEO",
@@ -11,7 +11,7 @@
   ],
   "compatibility": {
     "minimum": "14.371",
-    "maximum": "14.371",
+    "maximum": "14",
     "verified": "14.371"
   },
   "relationships": {
@@ -38,5 +38,5 @@
   "url": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter",
   "bugs": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/issues",
   "manifest": "https://raw.githubusercontent.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/v14/module.json",
-  "download": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/releases/download/v2.0.0/arcaneo-dnd5e-character-sheet-exporter-v2.0.0.zip"
+  "download": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/releases/download/v2.0.1/arcaneo-dnd5e-character-sheet-exporter-v2.0.1.zip"
 }

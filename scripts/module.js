@@ -339,7 +339,7 @@ async function buildActorExportData(actor, assets) {
 }
 
 function buildExportHtml(data) {
-  const moduleVersion = escapeHtml(game.modules.get(MODULE_ID)?.version ?? "2.0.0");
+  const moduleVersion = escapeHtml(game.modules.get(MODULE_ID)?.version ?? "2.0.1");
   const detailsGrid = [
     ["Species", data.header.race],
     ["Classes", data.header.classes],

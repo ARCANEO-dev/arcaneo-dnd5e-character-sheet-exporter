@@ -1,4 +1,4 @@
-# ARCANEO – DnD5e Character Sheet Exporter 2.0.0
+# ARCANEO – DnD5e Character Sheet Exporter 2.0.1
 
 Export D&D5e character sheets from Foundry Virtual Tabletop as standalone HTML documents for offline reference.
 
@@ -10,7 +10,7 @@ Export D&D5e character sheets from Foundry Virtual Tabletop as standalone HTML d
 | D&D5e system | 6.1.2 |
 | Node.js (server test environment) | 24.24.0 |
 
-The module runs in the browser and requires no additional module dependencies. Compatibility is restricted to the listed Foundry and system versions. The V13 release remains on the `main` branch; V14 releases use `v14`.
+The module runs in the browser and requires no additional module dependencies. Foundry VTT compatibility is allowed from build 14.371 through the V14 generation; only build 14.371 has been verified. Later V14 builds are not yet tested. The D&D5e system remains restricted to version 6.1.2. The V13 release remains on the `main` branch; V14 releases use `v14`.
 
 ## Installation
 

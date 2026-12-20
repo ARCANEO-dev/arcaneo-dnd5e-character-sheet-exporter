@@ -1,5 +1,10 @@
 # ARCANEO Changelog
 
+## 2.0.1
+
+- Permit later builds within Foundry VTT V14 (minimum and verified: 14.371; maximum: 14). Later builds have not been verified. D&D5e compatibility remains restricted to 6.1.2.
+- No functional or visual changes.
+
 ## 2.0.0
 
 First public release of the V14 line, tested with Foundry VTT 14.371 and D&D5e 6.1.2. The approved 1.0.10 candidate becomes 2.0.0 with no functional changes. A dedicated V14 manifest and versioned download preserve the existing V13 line.
