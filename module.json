@@ -2,17 +2,17 @@
   "id": "arcaneo-dnd5e-character-sheet-exporter",
   "title": "ARCANEO – DnD5e Character Sheet Exporter",
   "description": "Exports a DnD5e character sheet from Foundry VTT to a standalone format for easy reference outside the VTT.",
-  "version": "1.0.2",
-"download": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/releases/download/v1.0.2/arcaneo-dnd5e-character-sheet-exporter-v1.0.2.zip",
-"authors": [
-  {
-    "name": "ARCANEO",
-    "url": "https://patreon.com/arcaneo"
-  }
-],
+  "version": "2.0.0",
+  "authors": [
+    {
+      "name": "ARCANEO",
+      "url": "https://www.patreon.com/ARCANEO"
+    }
+  ],
   "compatibility": {
-    "minimum": "13",
-    "verified": "13.351"
+    "minimum": "14.371",
+    "maximum": "14.371",
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -20,8 +20,9 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "5.2",
-          "verified": "5.2.5"
+          "minimum": "6.1.2",
+          "maximum": "6.1.2",
+          "verified": "6.1.2"
         }
       }
     ]
@@ -32,12 +33,10 @@
   "styles": [
     "styles/module.css"
   ],
-"icon": "assets/arcaneo-icon.png",
-"manifest": "https://raw.githubusercontent.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/v1.0.2/module.json",
-"license": "SEE LICENSE IN LICENSE.txt",
-"readme": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/blob/main/README.md",
-
-"homepage": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter",
-"issues": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/issues",
-"funding": "https://patreon.com/arcaneo"
+  "license": "LICENSE.txt",
+  "readme": "README.md",
+  "url": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter",
+  "bugs": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/issues",
+  "manifest": "https://raw.githubusercontent.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/v14/module.json",
+  "download": "https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/releases/download/v2.0.0/arcaneo-dnd5e-character-sheet-exporter-v2.0.0.zip"
 }
