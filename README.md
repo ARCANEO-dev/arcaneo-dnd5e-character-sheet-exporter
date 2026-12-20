@@ -1,34 +1,67 @@
 # ARCANEO – DnD5e Character Sheet Exporter 2.0.0
 
-Versione 2.0.0 per Foundry VTT **14.371** e D&D5e **6.1.2**. Node.js **24.24.0** nell'ambiente di collaudo; il modulo gira nel browser, senza dipendenze aggiuntive.
+Export D&D5e character sheets from Foundry Virtual Tabletop as standalone HTML documents for offline reference.
 
-## Installazione
+## Compatibility
 
-- In Foundry Setup, apri Add-on Modules → Install Module e inserisci il manifest della versione 2.0.0:
-  `https://raw.githubusercontent.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/v14/module.json`.
-- In alternativa, a Foundry spento, estrai lo ZIP nella cartella `Data/modules/arcaneo-dnd5e-character-sheet-exporter`. Il file `module.json` deve risultare direttamente nella cartella del modulo. Prima conserva una copia della versione installata fuori da `Data/modules`.
-- Abilita il modulo nel mondo e scegli **ARCANEO Export Shareable Sheet (HTML)** nei controlli dell'intestazione di un PG.
-- Le versioni V13 e V14 hanno lo stesso ID e non possono coesistere nello stesso User Data. Il manifest V14 usa il ramo dedicato `v14` per gli aggiornamenti di questa linea; gli utenti V13 mantengono il proprio manifest.
+| Component | Tested version |
+| --- | --- |
+| Foundry VTT | 14.371 |
+| D&D5e system | 6.1.2 |
+| Node.js (server test environment) | 24.24.0 |
 
-## Scheda HTML e riservatezza
+The module runs in the browser and requires no additional module dependencies. Compatibility is restricted to the listed Foundry and system versions. The V13 release remains on the `main` branch; V14 releases use `v14`.
 
-È una scheda di consultazione, non un backup reimportabile. Funziona offline: testo, stile, navigazione e immagini sono nel file; senza JavaScript il testo resta leggibile. I due link fissi nel footer non caricano niente all’apertura. Solo un clic esplicito apre la relativa pagina esterna.
+## Installation
 
-Gli oggetti non identificati mostrano, anche nell’export del Master, solo il nome e la descrizione pubblici, se impostati, e la quantità valida. Se il nome manca compare `Unidentified item`. D&D5e 6.1.2 non separa l’immagine pubblica da quella originale, che potrebbe rivelare l’identità: usiamo un segnaposto senza richiederla. Proprietà, valori, riferimenti, effetti legati e immagini riservate non sono esportati. Biografia privata ed effetti occultati dal sistema restano esclusi. L’export ricontrolla gli effetti prima del salvataggio e conserva solo le immagini effettivamente referenziate. Le descrizioni passano per una lista di tag senza attributi; contenuti eseguibili, media e collegamenti dalle descrizioni non vengono trasferiti come risorse attive. I comandi Foundry non vengono eseguiti. Chiunque abbia il file può leggerlo: controlla dati personali o segreti scritti in campi normalmente pubblici e regole di occultamento di altri moduli.
+1. From Foundry Setup, open **Add-on Modules → Install Module**.
+2. Enter this manifest URL:
 
-## Immagini remote: attive per impostazione predefinita
+   `https://raw.githubusercontent.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter/v14/module.json`
 
-Per una configurazione nuova, **Remote images** è attivo e l’unico host autorizzato è `raw.githubusercontent.com`. Le impostazioni già salvate nei mondi esistenti non vengono sovrascritte. Da Master puoi disattivare l’opzione e sostituire i nomi esatti dei domini (separati da spazio o virgola) in **Configure Settings → Module Settings → ARCANEO**. Non viene assegnata alcuna immagine a un personaggio: il dominio viene contattato durante l’export soltanto se una risorsa ammessa è già associata a un elemento esportabile. Autorizzare un dominio non conferisce diritti sugli asset; usa soltanto immagini proprie o autorizzate.
+3. Install the module and enable it in your world.
+4. Open a character sheet you own (or as GM) and select **ARCANEO Export Shareable Sheet (HTML)** in its header controls.
 
-- Solo URL HTTPS assoluti sul dominio esatto, porta standard, niente credenziali nell’URL, parametri, frammenti, wildcard, redirect o proxy. Il browser deve accettare CORS. Il modulo non allega cookie, Authorization, referrer o dati della scheda alle richieste remote.
-- Il destinatario vede comunque il percorso richiesto, il momento, l’IP e normalmente l’header Origin del browser. Non mettere segreti o dati personali nel percorso. Un dominio fidato può cambiare gestore o risposta DNS: la lista non sostituisce le regole del browser o della rete.
-- PNG, JPEG e WebP statici per fonti remote: MIME, firma, controllo delle dimensioni dichiarate (massimo 4.096 pixel su ciascun lato e 4.194.304 pixel complessivi). Supporto locale preesistente per GIF e AVIF conservato. Non è una scansione antivirus.
-- Limiti: 10 MiB per file locale servito da Foundry, 5 MiB per file remoto autorizzato; per gli URL inline `data:` rimangono 2 MiB. Il totale per scheda è 20 MiB di raster distinti prima della codifica Base64 (circa 26,7 MiB di Base64 al massimo, oltre al markup). Invariati deduplicazione per sorgente, 4 letture concorrenti, fino a 256 sorgenti ammesse, 6 s per richiesta entro una finestra di 18 s. Il tetto sui raster incorporati non è un limite alla RAM: download concorrenti, conversione Base64 e decodifica possono richiederne di più. In caso di assenza o rifiuto si mostra il segnaposto; i motivi aggregati nel footer non riportano nomi né URL. Dopo il download l’HTML non contatta le sorgenti.
+The V14 manifest is also the update channel for future compatible V14 releases.
 
-## Materiali e riferimenti
+For manual installation, shut down Foundry, back up your installed module outside `Data/modules`, and extract the release ZIP into `Data/modules/arcaneo-dnd5e-character-sheet-exporter`. The `module.json` file must be at the root of that directory. V13 and V14 share a module ID and cannot coexist within the same User Data directory.
 
-- `CHANGELOG.md` per le modifiche della 2.0.0 e lo storico della 1.0.9.
-- [GitHub](https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter) · [Patreon](https://www.patreon.com/ARCANEO) · [Scheda Foundry VTT](https://foundryvtt.com/packages/arcaneo-dnd5e-character-sheet-exporter).
-- [Installazione dei moduli Foundry](https://foundryvtt.com/article/modules/) · [API ClientSettings V14](https://foundryvtt.com/api/v14/classes/foundry.helpers.ClientSettings.html).
+## Offline viewing and privacy
 
-Software © 2026 ARCANEO. Si applica `LICENSE.txt`. ARCANEO è un modulo indipendente, non ufficiale. I contenuti di terzi e il loro eventuale riutilizzo rimangono soggetti ai rispettivi diritti e licenze.
+The export is a reference sheet, not a backup that can be imported into Foundry. Text, styles, navigation and supported images are embedded in the HTML. Viewing the file does not require network access. The GitHub and Patreon links in the footer navigate externally only when explicitly clicked.
+
+An unidentified item shows only its public alias and description (if set), plus a valid quantity; otherwise a generic name is used. A placeholder replaces the original icon to avoid revealing its identity. Private item details, hidden system effects and private biography content are excluded. Exported descriptions are filtered; embedded commands are not executed. The exporter rechecks relevant visibility state before saving and retains only referenced image assets.
+
+Anyone with the HTML file can read its contents. Review any secrets or personal information placed in public fields, and any visibility behavior introduced by other modules, before sharing.
+
+## Remote images
+
+For new configurations, **Remote images** is enabled and the only authorized host is `raw.githubusercontent.com`. Existing saved preferences are preserved. GMs can disable remote downloading or edit the list of exact authorized hosts under **Configure Settings → Module Settings → ARCANEO**.
+
+- Remote images are downloaded only during export, when already associated with exportable content. Remote URLs must use HTTPS and an authorized exact hostname; the browser must allow CORS. Redirects, credentials in URLs, query strings, fragments and wildcard hosts are not allowed.
+- Remote requests omit credentials and referrers. The remote host can still see the requested path, IP address, request time and typically the browser Origin header. Do not include private information in remote image paths.
+- Supported remote formats are static PNG, JPEG and WebP. Remote dimensions are limited to 4,096 pixels per side and 4,194,304 pixels in total. Local support also includes GIF and AVIF.
+
+| Image source | Maximum size |
+| --- | ---: |
+| Foundry local image | 10 MiB |
+| Authorized remote image | 5 MiB |
+| Inline data URL | 2 MiB |
+| Total distinct raster image data per sheet | 20 MiB |
+
+Base64 encoding adds approximately one third to the raster size. The total image budget does not cap the final HTML size or peak memory use. Images may be replaced with placeholders because of format, availability, size, timing or security restrictions; the footer reports aggregate reasons.
+
+Host authorization does not grant permission to reproduce or redistribute images. Only use content you own or are authorized to share.
+
+## Links
+
+- [GitHub repository](https://github.com/ARCANEO-dev/arcaneo-dnd5e-character-sheet-exporter)
+- [Patreon](https://www.patreon.com/ARCANEO)
+- [Foundry package page](https://foundryvtt.com/packages/arcaneo-dnd5e-character-sheet-exporter)
+- [Changelog](CHANGELOG.md)
+
+## License
+
+Software © 2026 ARCANEO. All rights reserved. See [LICENSE.txt](LICENSE.txt).
+
+ARCANEO is an unofficial independent module. Third-party content remains subject to its own rights and licenses; the software license does not grant rights to exported third-party material.
